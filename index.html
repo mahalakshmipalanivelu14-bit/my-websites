@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ByteBuzz Cafe</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+    body{background:#111;color:#fff;line-height:1.6}
+    header{position:fixed;top:0;left:0;width:100%;background:rgba(0,0,0,0.7);padding:15px;z-index:100;display:flex;justify-content:space-between;align-items:center}
+    header h1{color:#ff6600;font-size:24px}
+    nav a{color:#fff;text-decoration:none;margin:0 12px}
+    nav a:hover{color:#ff6600}
+
+    section{display:none;min-height:100vh;padding:100px 50px;background-size:cover;background-position:center}
+    #home{display:block;background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600') no-repeat center/cover;text-align:center}
+    #home h2{font-size:50px;margin-bottom:20px;margin-top:200px}
+    #home p{font-size:18px;color:#eee}
+    #home .btn{display:inline-block;margin-top:20px;padding:12px 25px;background:#ff6600;color:#fff;text-decoration:none;border-radius:5px}
+
+    #about{background:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1600') no-repeat center/cover}
+    #about .content{background:rgba(0,0,0,0.6);padding:30px;border-radius:8px;max-width:800px;margin:auto}
+
+    #menu{background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600') no-repeat center/cover}
+    #menu .search{margin-bottom:20px;text-align:center}
+    #menu input{padding:10px;width:250px;border:none;border-radius:5px}
+    .dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+    .dish{background:rgba(0,0,0,0.6);padding:15px;border-radius:8px;text-align:center}
+    .dish img{width:100%;height:180px;object-fit:cover;border-radius:5px}
+
+    #reviews{background:url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1600') no-repeat center/cover}
+    #reviews .content{background:rgba(0,0,0,0.6);padding:30px;border-radius:8px;max-width:800px;margin:auto}
+
+    #blog{background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600') no-repeat center/cover}
+    #blog .content{background:rgba(0,0,0,0.6);padding:30px;border-radius:8px;max-width:800px;margin:auto}
+
+    #contact{background:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1600') no-repeat center/cover}
+    #contact .content{background:rgba(0,0,0,0.6);padding:30px;border-radius:8px;max-width:800px;margin:auto}
+
+    /* Target hack */
+    :target{display:block}
+    :target ~ section{display:none}
+    :target{animation:fade 0.6s}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+
+    /* Order modal with checkbox */
+    #order{background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600') no-repeat center/cover;text-align:center}
+    #order .box{background:rgba(0,0,0,0.6);display:inline-block;padding:40px;border-radius:10px;margin-top:150px}
+    #order .btn{display:inline-block;margin-top:20px;padding:12px 25px;background:#ff6600;color:#fff;text-decoration:none;border-radius:5px}
+    #confirm{display:none}
+    #confirm:checked + .popup{display:flex}
+    .popup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);align-items:center;justify-content:center}
+    .popup .card{background:#fff;color:#000;padding:30px;border-radius:8px;text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ByteBuzz Cafe</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+      <a href="#order">Order</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h2>Welcome to ByteBuzz Cafe</h2>
+    <p>Taste the buzz, enjoy the byte!</p>
+    <a href="#menu" class="btn">Order Now</a>
+  </section>
+
+  <section id="about">
+    <div class="content">
+      <h2>About Us</h2>
+      <p>ByteBuzz Cafe is a fusion of technology and taste, designed to give you an unforgettable dining experience. Our chefs curate innovative recipes using fresh ingredients. Whether it’s breakfast, lunch, or dinner, our cafe offers something for every craving. With a warm ambiance and professional service, ByteBuzz is not just a cafe—it’s a lifestyle.</p>
+      <p>We focus on quality, sustainability, and speed. Every dish is prepared with precision, and every guest is treated like family. Join us to experience the perfect blend of flavors and vibes.</p>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="search">
+      <input type="text" placeholder="Search your favorite food...">
+    </div>
+    <div class="dishes">
+      <div class="dish"><img src="https://source.unsplash.com/400x300/?steak" alt=""><h3>Steak Bowl</h3><p>Juicy steak served with greens.</p></div>
+      <div class="dish"><img src="https://source.unsplash.com/400x300/?salad" alt=""><h3>Fresh Salad</h3><p>Healthy veggies with dressing.</p></div>
+      <div class="dish"><img src="https://source.unsplash.com/400x300/?pasta" alt=""><h3>Pasta Delight</h3><p>Creamy Italian pasta.</p></div>
+      <div class="dish"><img src="https://source.unsplash.com/400x300/?burger" alt=""><h3>Cheese Burger</h3><p>Loaded burger with fries.</p></div>
+      <div class="dish"><img src="https://source.unsplash.com/400x300/?dessert" alt=""><h3>Choco Lava</h3><p>Sweet and gooey dessert.</p></div>
+      <div class="dish"><img src="https://source.unsplash.com/400x300/?smoothie" alt=""><h3>Fruit Smoothie</h3><p>Refreshing berry smoothie.</p></div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="content">
+      <h2>Reviews</h2>
+      <p>"ByteBuzz Cafe is my go-to place! The ambiance is amazing and the food is top-notch."</p>
+      <p>"Absolutely loved the pasta and smoothies. Highly recommend to all foodies out there."</p>
+      <p>"Great service, cozy vibes, and affordable meals. Can’t wait to visit again!"</p>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="content">
+      <h2>Blog</h2>
+      <p>At ByteBuzz Cafe, food is more than just eating—it’s an experience. Our chefs share their journey, exploring recipes from around the world and transforming them with a creative twist. Every week, we post stories about food culture, health benefits, and behind-the-scenes moments in our kitchen. Stay tuned for exciting updates and delicious reads!</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="content">
+      <h2>Contact Us</h2>
+      <p>📍 ByteBuzz Cafe, 123 Main Street, Your City</p>
+      <p>📞 +91 98765 43210</p>
+      <p>📧 contact@bytebuzz.com</p>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="box">
+      <h2>Place Your Order</h2>
+      <p>Click below to confirm your order.</p>
+      <label for="confirm" class="btn">Confirm Order</label>
+    </div>
+  </section>
+
+  <input type="checkbox" id="confirm">
+  <div class="popup">
+    <div class="card">
+      <h2>Order Confirmation</h2>
+      <p>Your order has been placed successfully!</p>
+      <label for="confirm" class="btn">Close</label>
+    </div>
+  </div>
+
+</body>
+</html>
